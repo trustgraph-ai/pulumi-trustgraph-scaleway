@@ -19,7 +19,8 @@ The full stack includes:
 Keys and other configuration for the AI components are configured into
 TrustGraph using secrets.
 
-The Pulumi configuration configures a Mistral nemo instruct endpoint.
+Keys and other configuration for the AI components are configured into
+TrustGraph using secrets.
 
 ## How it works
 
@@ -33,7 +34,7 @@ Roadmap to deploy is:
 - Install Pulumi
 - Setup Pulumi
 - Configure your environment with Scaleway credentials, generate an API key
-- Modify the local configuration to do what you want
+- Generate the deployment configuration
 - Deploy
 - Use the system
 
@@ -98,13 +99,28 @@ export SCW_DEFAULT_ORGANIZATION_ID=xxxxxxxxxxxxxx
 export SCW_DEFAULT_PROJECT_ID=xxxxxxxxxxxxxx
 ```
 
-## Modify the local configuration to do what you want
+## Generate the deployment configuration
 
-You can edit:
-- settings in `Pulumi.STACKNAME.yaml` e.g. Pulumi.scaleway.yaml
-- change `resources.yaml` with whatever you want to deploy.
-  The resources.yaml file was created using the TrustGraph config portal,
-  so you can re-generate your own.
+Generate `resources.yaml` using the TrustGraph cloud config tool:
+
+```
+npx @trustgraph/cloud-config --platform scw
+```
+
+This fetches the latest stable TrustGraph configuration for Scaleway from
+the TrustGraph configuration API. To use a specific version:
+
+```
+npx @trustgraph/cloud-config --platform scw --version 2.11
+```
+
+Or to use the latest (possibly unstable) version:
+
+```
+npx @trustgraph/cloud-config --platform scw --latest
+```
+
+## Configure Pulumi settings
 
 The `Pulumi.STACKNAME.yaml` configuration file contains settings for:
 
@@ -197,12 +213,6 @@ Just say yes.
 
 ## How the config was built
 
-There's an AI model specified in config.json. Available AI models can be
-found in Scaleway docs.
-
-The AI model specified in the config.json should match the model in the
-AI endpoint hostname specified in the Pulumi config.
-
 ```
-./update-config scw-k8s 2.5.16
+npx @trustgraph/cloud-config --platform scw
 ```
